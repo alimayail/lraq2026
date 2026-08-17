@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="منصة توعوية تساعد العمال في العراق على معرفة حقوقهم وفق قانون العمل العراقي والوصول إلى قنوات تقديم الشكاوى وشعب تفتيش العمل ومحاكم العمل." />
+  <meta name="keywords" content="قانون العمل العراقي, حقوق العمال, شكوى عمالية, تفتيش العمل, محكمة العمل, العراق" />
+  <meta property="og:title" content="حقوق العمال في العراق | قانون العمل وتقديم الشكاوى" />
+  <meta property="og:description" content="منصة توعوية تساعد العمال في العراق على معرفة حقوقهم والوصول إلى قنوات الشكاوى الرسمية." />
+  <meta property="og:type" content="website" />
+  <title>حقوق العمال في العراق | قانون العمل وتقديم الشكاوى</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ======================================================
+     شاشة الترحيب
+     ====================================================== -->
+<div id="welcome-screen" role="dialog" aria-modal="true" aria-label="شاشة الترحيب">
+  <div class="welcome-overlay"></div>
+  <div class="welcome-particle"></div>
+  <div class="welcome-particle"></div>
+  <div class="welcome-particle"></div>
+  <div class="welcome-card">
+    <span class="welcome-emblem">⚖️</span>
+    <h2 style="color: var(--color-accent); margin-bottom: 0.15rem; font-size: 1.6rem;">إنصاف</h2>
+    <h1>مرحباً بك في منصتك القانونية لدعم حقوق العمال في العراق.</h1>
+    <div class="welcome-divider"></div>
+    <p style="color:rgba(255,255,255,0.8);margin-bottom:0.8rem;font-size:0.92rem;line-height:1.7;">
+      نود طمأنتك بأن جميع إجراءات تقديم الشكاوى وإقامة الدعاوى القضائية أمام محكمة العمل أو التقديم عبر المنصات الإلكترونية الرسمية هي <strong style="color:#e8a83d;">مجانية بالكامل بنسبة 100%.</strong>
+    </p>
+    <div class="welcome-legal-box">
+      <span class="legal-label">سندك القانوني الصريح</span>
+      <blockquote>«يُعفى العامل المدّعي أو منظمته النقابية من دفع رسوم إقامة الدعوى في جميع مراحل التقاضي.»</blockquote>
+      <span class="legal-source">المادة (166 / ثانياً) من قانون العمل العراقي رقم 37 لسنة 2015</span>
+    </div>
+    <button class="welcome-btn" id="welcome-continue-btn" onclick="closeWelcome()">
+      الاستمرار ←
+    </button>
+  </div>
+</div>
+
+<!-- ======================================================
+     شريط التنقل
+     ====================================================== -->
+<nav class="navbar" role="navigation" aria-label="التنقل الرئيسي">
+  <div class="container">
+    <div class="navbar-brand" onclick="navigateTo('home')" style="cursor:pointer;" aria-label="الصفحة الرئيسية">
+      <span class="brand-icon">⚖️</span>
+      <div class="brand-text">
+        <span class="brand-title" style="font-size: 1.5rem; color: var(--color-accent);">إنصاف</span>
+        <span class="brand-subtitle">حقوق العمال في العراق</span>
+      </div>
+    </div>
+
+    <div class="navbar-links" id="navbar-links">
+      <span class="nav-link active" id="nav-home" onclick="navigateTo('home')">🏠 الرئيسية</span>
+      <span class="nav-link" id="nav-labor-law" onclick="navigateTo('labor-law')">📚 قانون العمل</span>
+      <span class="nav-link" id="nav-complaints" onclick="navigateTo('complaints')">📄 تقديم شكوى</span>
+    </div>
+
+    <button class="hamburger" id="hamburger-btn" onclick="toggleMobileMenu()" aria-label="فتح القائمة" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="القائمة المحمولة">
+  <span class="nav-link" onclick="navigateTo('home');closeMobileMenu()">🏠 الرئيسية</span>
+  <span class="nav-link" onclick="navigateTo('labor-law');closeMobileMenu()">📚 قانون العمل</span>
+  <span class="nav-link" onclick="navigateTo('complaints');closeMobileMenu()">📄 تقديم شكوى</span>
+</div>
+
+<!-- ======================================================
+     الصفحة الرئيسية
+     ====================================================== -->
+<div id="page-home" class="page active">
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-badge">⚖️ منصة قانونية موثوقة</span>
+        <h1 class="hero-title">اعرف حقوقك كعامل في العراق</h1>
+        <p class="hero-subtitle">
+          منصة توعوية تساعدك على الوصول إلى قانون العمل العراقي، ومعرفة حقوقك، وتقديم شكواك عبر القنوات الرسمية بسهولة ودون تكلفة.
+        </p>
+        <div class="hero-cards">
+          <div class="hero-card" onclick="navigateTo('labor-law')" role="button" tabindex="0">
+            <span class="hero-card-icon">📚</span>
+            <h2>قانون العمل العراقي</h2>
+            <p>اطلع على نصوص قانون العمل رقم 37 لسنة 2015 وتعرف على حقوقك القانونية كاملة.</p>
+            <span class="hero-card-btn">اطلع على القانون →</span>
+          </div>
+          <div class="hero-card" onclick="navigateTo('complaints')" role="button" tabindex="0">
+            <span class="hero-card-icon">📄</span>
+            <h2>تقديم شكوى</h2>
+            <p>تعرف على طرق تقديم شكواك إلكترونياً أو عبر شعبة تفتيش العمل أو محكمة العمل.</p>
+            <span class="hero-card-btn">قدّم شكواك →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+</div>
+
+<!-- ======================================================
+     صفحة قانون العمل
+     ====================================================== -->
+<div id="page-labor-law" class="page">
+  <header class="page-header">
+    <div class="container page-header-content">
+      <span class="page-header-icon">📚</span>
+      <h1>قانون العمل العراقي رقم 37 لسنة 2015</h1>
+      <p>نصوص مواد القانون كاملة دون تعديل أو اختصار. المصدر: الجريدة الرسمية للجمهورية العراقية.</p>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <div class="container">
+
+      <!-- تنبيه قانوني -->
+      <div class="law-notice">
+        <span style="font-size:1.5rem;flex-shrink:0;">⚠️</span>
+        <div>
+          <strong style="color:#7a5b1a;display:block;margin-bottom:0.3rem;">تنبيه مهم</strong>
+          <span style="font-size:0.875rem;color:#6b5019;line-height:1.8;">
+            المعلومات القانونية المنشورة في هذه المنصة لأغراض التوعية والإرشاد، ويُنصح بالرجوع إلى المصادر الرسمية المختصة للتحقق من آخر التحديثات والتعديلات القانونية. آخر تحديث: أغسطس 2026.
+          </span>
+        </div>
+      </div>
+
+      <!-- البحث -->
+      <div class="law-search">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="law-search-input"
+            class="search-input"
+            placeholder="ابحث برقم المادة أو الكلمة المفتاحية... (مثال: الأجر، الإجازة، المادة 68)"
+            oninput="searchLaw(this.value)"
+            aria-label="البحث في القانون"
+          />
+        </div>
+      </div>
+
+      <!-- نتائج البحث / رسالة عدم النتائج -->
+      <div id="no-results" class="no-results">
+        <span style="font-size:2.5rem;display:block;margin-bottom:0.75rem;">🔍</span>
+        لم يتم العثور على نتائج تطابق بحثك
+      </div>
+
+      <!-- محتوى القانون -->
+      <div id="law-content"></div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     صفحة تقديم شكوى
+     ====================================================== -->
+<div id="page-complaints" class="page">
+  <header class="page-header">
+    <div class="container page-header-content">
+      <span class="page-header-icon">📄</span>
+      <h1>تقديم شكوى</h1>
+      <p>اختر الطريقة المناسبة لك لتقديم شكواك. جميع الطرق مجانية بالكامل.</p>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <div class="container">
+
+      <div class="alert-box success" style="margin-bottom:2rem;">
+        <span class="alert-icon">✅</span>
+        <div class="alert-text">
+          <strong>جميع إجراءات الشكوى مجانية</strong>
+          وفق المادة (166 / ثانياً) من قانون العمل العراقي رقم 37 لسنة 2015، يُعفى العامل من جميع رسوم التقاضي في جميع مراحله.
+        </div>
+      </div>
+
+      <!-- خيارات الشكوى -->
+      <div class="complaint-options">
+        <div class="complaint-card" onclick="navigateTo('complaints-electronic')" role="button" tabindex="0">
+          <div class="card-icon">📱</div>
+          <h3>تقديم إلكترونياً</h3>
+          <p>قدّم شكواك عبر المنصة الإلكترونية الرسمية لوزارة العمل والشؤون الاجتماعية من أي مكان وفي أي وقت.</p>
+          <button class="btn btn-primary">الدخول ←</button>
+        </div>
+        <div class="complaint-card" onclick="navigateTo('complaints-inspection')" role="button" tabindex="0">
+          <div class="card-icon">🏢</div>
+          <h3>تقديم عبر شعبة تفتيش العمل</h3>
+          <p>تقديم شكوى أو إخبار رسمي مباشرة في دائرة العمل والتدريب المهني في محافظتك.</p>
+          <button class="btn btn-primary">الدخول ←</button>
+        </div>
+        <div class="complaint-card" onclick="navigateTo('complaints-labor-court')" role="button" tabindex="0">
+          <div class="card-icon">⚖️</div>
+          <h3>تقديم عبر محكمة العمل</h3>
+          <p>رفع دعوى قضائية أمام محكمة العمل المختصة للمطالبة بحقوقك القانونية كاملة.</p>
+          <button class="btn btn-primary">الدخول ←</button>
+        </div>
+      </div>
+
+      <!-- قنوات التواصل الرسمية -->
+      <div class="channels-section">
+        <h2 class="channels-title">📞 قنوات الشكاوى الرسمية</h2>
+        <p class="channels-subtitle">مجانية لجميع المحافظات</p>
+        <div class="channels-grid">
+          <div class="channel-card">
+            <span class="channel-icon">💬</span>
+            <span class="channel-label">واتساب الشكاوى</span>
+            <span class="channel-value" id="whatsapp-display">07727643008</span>
+            <p class="channel-desc">لإرسال تفاصيل الشكوى والمستندات</p>
+            <a
+              id="whatsapp-btn"
+              href="https://wa.me/9647727643008"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp btn-full"
+              aria-label="فتح محادثة واتساب"
+            >
+              💬 مراسلة واتساب
+            </a>
+          </div>
+          <div class="channel-card">
+            <span class="channel-icon">📞</span>
+            <span class="channel-label">الخط الساخن المجاني</span>
+            <span class="channel-value">80050555</span>
+            <span class="channel-agency">وزارة العمل والشؤون الاجتماعية</span>
+            <a
+              href="tel:80050555"
+              class="btn btn-call btn-full"
+              aria-label="الاتصال بالخط الساخن المجاني"
+            >
+              📞 اتصال مجاني
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     صفحة التقديم الإلكتروني
+     ====================================================== -->
+<div id="page-complaints-electronic" class="page">
+  <header class="page-header">
+    <div class="container page-header-content">
+      <span class="page-header-icon">📱</span>
+      <h1>تقديم شكوى إلكترونياً</h1>
+      <p>عبر المنصة الإلكترونية الرسمية لوزارة العمل والشؤون الاجتماعية.</p>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <div class="container">
+
+      <button class="btn btn-outline mb-4" onclick="navigateTo('complaints')">
+        ← العودة إلى خيارات الشكوى
+      </button>
+
+      <div class="electronic-cards">
+
+        <!-- بطاقة التقديم -->
+        <div class="e-card">
+          <div class="e-card-header">
+            <div class="e-card-icon">🌐</div>
+            <div class="e-card-info">
+              <h3>تقديم الشكوى الإلكترونية</h3>
+              <p>لتقديم شكوى إلكترونياً قم بالضغط هنا. سيتم توجيهك إلى المنصة الإلكترونية الرسمية لوزارة العمل والشؤون الاجتماعية.</p>
+              <p style="margin-top: 0.5rem; color: var(--color-accent); font-weight: 600; font-size: 0.9rem;">
+                قم بتسجيل الدخول أولاً ثم ابحث في قائمة البحث عن:<br>
+                "التقديم الإلكتروني لاستقبال شكاوى عمال القطاع الخاص (ضماني)"
+              </p>
+            </div>
+          </div>
+          <a
+            id="electronic-complaint-btn"
+            href="https://eservice.ur.gov.iq/user-auth"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-accent btn-lg"
+            aria-label="الانتقال إلى منصة تقديم الشكوى الإلكترونية"
+          >
+            🌐 تقديم ←
+          </a>
+        </div>
+
+        <!-- بطاقة طريقة التسجيل وانشاء الحساب -->
+        <div class="e-card">
+          <div class="e-card-header">
+            <div class="e-card-icon">👤</div>
+            <div class="e-card-info">
+              <h3>طريقة التسجيل وانشاء الحساب</h3>
+              <p>شاهد شرحاً تفصيلياً لكيفية التسجيل وإنشاء حساب جديد على المنصة الإلكترونية.</p>
+            </div>
+          </div>
+          <a
+            href="https://youtu.be/wcpo8q1TsKQ?si=luy4bt6mB7J9sf94"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-lg"
+            aria-label="مشاهدة فيديو شرح طريقة التسجيل وانشاء الحساب"
+          >
+            ▶️ اضغط هنا لمشاهدة الشرح
+          </a>
+        </div>
+
+        <!-- بطاقة طريقة التقديم -->
+        <div class="e-card">
+          <div class="e-card-header">
+            <div class="e-card-icon">▶️</div>
+            <div class="e-card-info">
+              <h3>طريقة التقديم</h3>
+              <p>شاهد شرحاً تفصيلياً لطريقة تقديم الشكوى عبر المنصة الإلكترونية خطوة بخطوة.</p>
+            </div>
+          </div>
+          <a
+            id="electronic-guide-btn"
+            href="https://youtu.be/fBXNZPG_2IE?si=dkPuxKH2K5FD4DVu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-lg"
+            aria-label="مشاهدة فيديو شرح طريقة التقديم"
+          >
+            ▶️ اضغط هنا لمشاهدة الشرح
+          </a>
+        </div>
+
+        <!-- بطاقة متابعة الطلب -->
+        <div class="e-card">
+          <div class="e-card-header">
+            <div class="e-card-icon">🔄</div>
+            <div class="e-card-info">
+              <h3>طريقة مراجعة طلبك بعد تقديم شكوى</h3>
+              <p>تعرف على كيفية متابعة حالة شكواك بعد تقديمها عبر المنصة الإلكترونية.</p>
+            </div>
+          </div>
+          <a
+            id="complaint-tracking-btn"
+            href="https://youtu.be/yp4OSMqW4Ao?si=hR9I1nzUeBDtW1Dq"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-lg"
+            aria-label="مشاهدة فيديو شرح طريقة مراجعة الطلب"
+          >
+            ▶️ اضغط هنا لمشاهدة الشرح
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     صفحة تفتيش العمل
+     ====================================================== -->
+<div id="page-complaints-inspection" class="page">
+  <header class="page-header">
+    <div class="container page-header-content">
+      <span class="page-header-icon">🏢</span>
+      <h1>تقديم عبر شعبة تفتيش العمل</h1>
+      <p>اختر محافظتك لمعرفة موقع شعبة تفتيش العمل وتقديم شكواك مباشرة.</p>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <div class="container">
+
+      <button class="btn btn-outline mb-4" onclick="navigateTo('complaints')">
+        ← العودة إلى خيارات الشكوى
+      </button>
+
+      <!-- اختيار المحافظة -->
+      <div class="province-selector">
+        <h3>📍 اختر المحافظة</h3>
+        <div class="provinces-grid" id="inspection-provinces-grid">
+          <!-- تُولَّد بـ JavaScript -->
+        </div>
+        <div id="inspection-error" class="province-error">
+          ⚠️ يرجى اختيار المحافظة أولاً.
+        </div>
+        <div class="province-confirm">
+          <div class="selected-province-name">
+            <span class="label">المحافظة المختارة:</span>
+            <span class="value" id="inspection-selected-name">—</span>
+          </div>
+          <button
+            class="btn btn-accent btn-lg"
+            onclick="openInspectionMap()"
+            id="inspection-submit-btn"
+            aria-label="فتح موقع شعبة تفتيش العمل في الخريطة"
+          >
+            📍 تقديم — افتح الخريطة
+          </button>
+        </div>
+      </div>
+
+      <!-- دليل المراجعة الحضورية -->
+      <div class="guide-section">
+        <h2 class="guide-title">🏢 دليل المراجعة الحضورية: ماذا تفعل عند زيارة دائرة العمل؟</h2>
+        <p class="guide-subtitle">إذا قررت مراجعة شعبة تفتيش العمل في محافظتك لتقديم شكوى أو إخبار رسمي، اتبع الخطوات التالية:</p>
+
+        <div class="steps-container">
+          <div class="step-item">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>الاستعلامات – المدخل الرئيسي</h4>
+              <p>عند الدخول إلى مبنى دائرة العمل والتدريب المهني، توجّه إلى الاستعلامات واطلب التوجيه إلى: <strong>"شعبة تفتيش العمل".</strong></p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>تقديم الطلب</h4>
+              <p>عند مقابلة الموظف المختص، اطلب:</p>
+              <ul>
+                <li><strong>"استمارة تقديم شكوى / إخبار عمالي"</strong></li>
+                <li>أو تدوين طلب خطي رسمي.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>ملء البيانات بدقة</h4>
+              <p><strong>بيانات العامل:</strong></p>
+              <ul>
+                <li>الاسم الكامل.</li>
+                <li>رقم الهاتف.</li>
+                <li>إبراز البطاقة الوطنية الموحدة.</li>
+              </ul>
+              <p style="margin-top:0.75rem;"><strong>بيانات المنشأة المخالفة:</strong></p>
+              <ul>
+                <li>اسم المحل أو الشركة والاسم التجاري.</li>
+                <li>اسم صاحب العمل أو المسؤول المباشر ورقم هاتفه.</li>
+                <li>العنوان الدقيق لموقع العمل وأقرب نقطة دالة.</li>
+              </ul>
+              <p style="margin-top:0.75rem;"><strong>تفاصيل المخالفة:</strong></p>
+              <ul>
+                <li>زيادة ساعات الدوام عن 8 ساعات دون أجر إضافي.</li>
+                <li>عدم الشمول بالضمان الاجتماعي.</li>
+                <li>تأخير أو استقطاع الرواتب.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="alert-box warning">
+            <span class="alert-icon">💡</span>
+            <div class="alert-text">
+              <strong>ملاحظة لحمايتك</strong>
+              إذا كنت لا تزال مستمراً بالعمل، يمكنك أن تطلب من الموظف الحفاظ على سرية هويتك وجعل التفتيش زيارة تدقيقية عامة للمنشأة.
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h4>تثبيت الشكوى واستلام رقم الوارد</h4>
+              <p>بعد توقيع الاستمارة، تأكد من تسجيلها رسمياً واطلب:</p>
+              <ul>
+                <li>رقم الوارد.</li>
+                <li>تاريخ التسجيل.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <h4>الإجراء الميداني</h4>
+              <p>تقوم الشعبة بجدولة خروج لجنة تفتيشية ميدانية لموقع العمل لتدقيق السجلات والتحقق من ساعات الدوام وتنظيم محضر ضبط رسمي بحق المنشأة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     صفحة محكمة العمل
+     ====================================================== -->
+<div id="page-complaints-labor-court" class="page">
+  <header class="page-header">
+    <div class="container page-header-content">
+      <span class="page-header-icon">⚖️</span>
+      <h1>تقديم عبر محكمة العمل</h1>
+      <p>اختر محافظتك لمعرفة موقع محكمة العمل وبدء إجراءات رفع الدعوى.</p>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <div class="container">
+
+      <button class="btn btn-outline mb-4" onclick="navigateTo('complaints')">
+        ← العودة إلى خيارات الشكوى
+      </button>
+
+      <!-- إعفاء من الرسوم -->
+      <div class="alert-box success mb-4">
+        <span class="alert-icon">⚖️</span>
+        <div class="alert-text">
+          <strong>إعفاء من الرسوم القضائية — المادة (166 / ثانياً) من قانون العمل رقم 37 لسنة 2015</strong>
+          «يُعفى العامل المدّعي أو منظمته النقابية من دفع رسوم إقامة الدعوى في جميع مراحل التقاضي.»
+          <br /><em style="font-size:0.8rem;color:#4a7a4a;margin-top:0.4rem;display:block;">يُنصح بالتحقق من النص القانوني الرسمي وآخر التعديلات قبل اتخاذ أي إجراء قانوني.</em>
+        </div>
+      </div>
+
+      <!-- اختيار المحافظة -->
+      <div class="province-selector">
+        <h3>📍 اختر المحافظة</h3>
+        <div class="provinces-grid" id="court-provinces-grid">
+          <!-- تُولَّد بـ JavaScript -->
+        </div>
+        <div id="court-error" class="province-error">
+          ⚠️ يرجى اختيار المحافظة أولاً.
+        </div>
+        <div class="province-confirm">
+          <div class="selected-province-name">
+            <span class="label">المحافظة المختارة:</span>
+            <span class="value" id="court-selected-name">—</span>
+          </div>
+          <button
+            class="btn btn-accent btn-lg"
+            onclick="openCourtMap()"
+            id="court-submit-btn"
+            aria-label="فتح موقع محكمة العمل في الخريطة"
+          >
+            📍 تقديم — افتح الخريطة
+          </button>
+        </div>
+      </div>
+
+      <!-- دليل المراجعة القضائية -->
+      <div class="guide-section">
+        <h2 class="guide-title">⚖️ دليل المراجعة القضائية: ماذا تفعل عند زيارة محكمة العمل؟</h2>
+        <p class="guide-subtitle">إذا أردت المطالبة برواتبك المتأخرة، أجور الساعات الإضافية، أو التعويض عن الفصل التعسفي أمام محكمة العمل، اتبع الخطوات التالية:</p>
+
+        <div class="steps-container">
+
+          <div class="step-item">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>📄 التجهيز المسبق والمستمسكات المطلوبة</h4>
+              <p>قبل الذهاب للمحكمة، تأكد من جلب:</p>
+              <ul>
+                <li>البطاقة الوطنية الموحدة، الأصلية + نسخة استنساخ.</li>
+                <li>عريضة الدعوى مطبوعة وموقعة منك.</li>
+                <li>أو الاستعانة بكاتب عرائض عند باب المحكمة لكتابتها وتنسيقها.</li>
+              </ul>
+              <p style="margin-top:0.75rem;"><strong>أي أدلة متوفرة، إن وجدت:</strong></p>
+              <ul>
+                <li>نسخة محضر تفتيش العمل.</li>
+                <li>رسائل واتساب.</li>
+                <li>شهود.</li>
+                <li>كشوفات حساب.</li>
+                <li>صور موقع العمل.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>🏛️ الدخول والاستعلامات</h4>
+              <p>
+                توجّه إلى مجمع المحاكم / رئاسة محكمة الاستئناف في محافظتك في الصباح.<br />
+                يُفضل بين <strong>8:30 صباحاً و11:00 صباحاً.</strong><br />
+                بعد اجتياز التفتيش عند الباب الرئيسي، اسأل الاستعلامات أو الحرس:
+              </p>
+              <div class="alert-box info" style="margin-top:0.75rem;">
+                <span class="alert-icon">💬</span>
+                <div class="alert-text">"وين غرفة قاضي محكمة العمل أو قلم محكمة العمل؟"</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>👨‍⚖️ عرض العريضة على قاضي محكمة العمل</h4>
+              <ul>
+                <li>ادخل إلى غرفة قاضي محكمة العمل.</li>
+                <li>سلّم القاضي عريضة الدعوى.</li>
+                <li>يقوم القاضي بقراءتها ثم يهمّش عليها ويحيلها رسمياً إلى قلم المحكمة وفق الإجراءات المعمول بها.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h4>✍️ تسجيل الدعوى</h4>
+              <ul>
+                <li>خذ العريضة الموقعة من القاضي وتوجّه بها إلى موظف قلم محكمة العمل.</li>
+                <li>يقوم كاتب القلم بتسجيل الدعوى في السجل الرسمي وإعطائك رقم الدعوى.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="alert-box success">
+            <span class="alert-icon">💡</span>
+            <div class="alert-text">
+              <strong>تذكير قانوني مهم</strong>
+              وفق المادة (166 / ثانياً) من قانون العمل رقم 37 لسنة 2015: «يُعفى العامل المدّعي أو منظمته النقابية من دفع رسوم إقامة الدعوى في جميع مراحل التقاضي.» — يُنصح بالتحقق من النص القانوني الرسمي وآخر التعديلات قبل اتخاذ أي إجراء قانوني.
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <h4>📅 تحديد موعد الجلسة والتبليغ</h4>
+              <ul>
+                <li>يحدد لك كاتب القلم موعد أول جلسة مرافعة.</li>
+                <li>يتم إصدار ورقة تبليغ رسمية وفق الإجراءات القضائية المعمول بها.</li>
+              </ul>
+              <p style="margin-top:0.75rem;">احتفظ بـ:</p>
+              <ul>
+                <li>رقم الدعوى.</li>
+                <li>تاريخ الجلسة.</li>
+                <li>جميع المستندات.</li>
+              </ul>
+              <p style="margin-top:0.5rem;">واحضر في الموعد المحدد أمام القاضي للمرافعة.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     صفحة عن المنصة
+     ====================================================== -->
+<div id="page-about" class="page">
+  <header class="page-header">
+    <div class="container page-header-content">
+      <span class="page-header-icon">ℹ️</span>
+      <h1>عن المنصة</h1>
+      <p>منصة توعوية مستقلة لدعم حقوق العمال في العراق.</p>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <div class="container">
+      <div class="about-section">
+
+        <div class="about-card">
+          <h2>🎯 هدفنا</h2>
+          <p>نسعى إلى تمكين العمال في العراق من معرفة حقوقهم القانونية والوصول إلى قنوات الشكاوى الرسمية بأقل عدد ممكن من النقرات.</p>
+          <p>نريد أن ينتقل العامل من "لا أعرف حقوقي" إلى "أعرف حقوقي وأعرف أين وكيف أقدم شكواي."</p>
+        </div>
+
+        <div class="about-card">
+          <h2>📋 ما تقدمه المنصة</h2>
+          <p>• <strong>نصوص قانون العمل العراقي رقم 37 لسنة 2015</strong> كاملة وقابلة للبحث.</p>
+          <p>• <strong>دليل تقديم الشكاوى</strong> عبر ثلاث قنوات رسمية: إلكترونياً، وعبر شعبة التفتيش، وعبر المحكمة.</p>
+          <p>• <strong>مواقع شعب تفتيش العمل ومحاكم العمل</strong> في جميع المحافظات العراقية عبر خرائط Google.</p>
+          <p>• <strong>دليل إرشادي عملي</strong> لإجراءات المراجعة الحضورية في دائرة العمل والمحكمة.</p>
+          <p>• <strong>قنوات تواصل رسمية مجانية</strong>: واتساب الشكاوى والخط الساخن.</p>
+        </div>
+
+        <div class="about-card">
+          <h2>⚖️ إخلاء المسؤولية</h2>
+          <p>هذه المنصة تهدف إلى <strong>التوعية والإرشاد</strong> وتسهيل الوصول إلى المعلومات والقنوات الرسمية، ولا تُعد بديلاً عن الاستشارة القانونية المتخصصة أو الجهة القضائية المختصة.</p>
+          <p>يجب التحقق من المعلومات القانونية والإجراءات والروابط الرسمية قبل اتخاذ أي إجراء.</p>
+        </div>
+
+        <div class="about-card">
+          <h2>🔒 الخصوصية والبيانات</h2>
+          <p>لا تجمع هذه المنصة أي بيانات شخصية من المستخدمين. لا نطلب اسمك أو رقمك الوطني أو رقم هاتفك أو تفاصيل شكواك.</p>
+          <p>جميع المعلومات التي تقدمها عند الضغط على روابط الشكاوى الرسمية تذهب مباشرة إلى الجهات الرسمية المختصة.</p>
+        </div>
+
+        <div class="about-card">
+          <h2>📅 آخر تحديث</h2>
+          <p>أغسطس 2026</p>
+          <p style="font-size:0.875rem;color:#718096;">للإبلاغ عن رابط معطل أو معلومة غير دقيقة، يرجى التواصل مع الموسس عبر الايميل.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     الفوتر
+     ====================================================== -->
+<footer id="main-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-logo">⚖️</span>
+        <div class="brand-name" style="font-size: 1.8rem; color: var(--color-accent); margin-bottom: 0.2rem;">إنصاف</div>
+        <div class="brand-name" style="font-size: 1rem;">حقوق العمال في العراق</div>
+        <p class="brand-desc">منصة توعوية تساعد العمال على معرفة حقوقهم والوصول إلى قنوات الشكاوى الرسمية.</p>
+        <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,0.1);">
+          <p style="font-size:0.78rem;color:rgba(255,255,255,0.45);margin-bottom:0.3rem;">مؤسس المنصة</p>
+          <p style="font-size:0.95rem;font-weight:700;color:rgba(255,255,255,0.85);margin-bottom:0.3rem;">علي هيثم تركي</p>
+          <a href="mailto:ali.haithamturki@gmail.com" style="font-size:0.82rem;color:var(--color-accent-light);direction:ltr;display:inline-block;">ali.haithamturki@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>الصفحات</h4>
+        <ul>
+          <li onclick="navigateTo('home')">الرئيسية</li>
+          <li onclick="navigateTo('labor-law')">قانون العمل العراقي</li>
+          <li onclick="navigateTo('complaints')">تقديم شكوى</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>التواصل مع الجهات المعنية</h4>
+        <ul>
+          <li><a href="https://wa.me/9647727643008" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.65);">واتساب: 07727643008</a></li>
+          <li><a href="tel:80050555" style="color:rgba(255,255,255,0.65);">الخط الساخن: 80050555</a></li>
+          <li><a href="https://eservice.ur.gov.iq/user-auth" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.65);">المنصة الإلكترونية</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>قانوني</h4>
+        <ul>
+          <li onclick="navigateTo('about')">إخلاء المسؤولية</li>
+          <li onclick="navigateTo('about')">سياسة الخصوصية</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-disclaimer">
+    <div class="container">
+      <p>
+        <strong>إخلاء مسؤولية:</strong>
+        هذه المنصة تهدف إلى التوعية والإرشاد وتسهيل الوصول إلى المعلومات والقنوات الرسمية، ولا تُعد بديلاً عن الاستشارة القانونية المتخصصة أو الجهة القضائية المختصة. يجب التحقق من المعلومات القانونية والإجراءات والروابط الرسمية قبل اتخاذ أي إجراء.
+      </p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 جميع الحقوق محفوظة — حقوق العمال في العراق</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ======================================================
+     سكريبتات JavaScript
+     ====================================================== -->
+<script src="config.js"></script>
+<script src="labor-law-data.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
